@@ -9,10 +9,10 @@ export function getAllWithdrawals(array) {
     let result = [];
     for ( let i = 0 ; i < array.length ; i++ ) {
         let sum = 0;
-        if ( Array.isArray ( array[i].withdrawals ) ) {
-            for ( let j = 0 ; j < array[i].withdrawals.length ; j++ ) {
+        const withdrawals = array[i].withdrawals || []; 
+            for ( let j = 0 ; j < withdrawals.length ; j++ ) {
                 sum += array[i].withdrawals[j];
-            }
+            
         }
         result.push ( sum );
     }
